@@ -1,0 +1,6 @@
+{
+  "name": "Миг за теб",
+  "description": "Интерактивен AI планер за студенти на български език с времеви блокове, Pomodoro, колело с идеи, късметче, снимка от деня и Google Calendar.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

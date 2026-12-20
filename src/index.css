@@ -1,0 +1,352 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-background: #faf7f2;
+  --color-surface: #fffdf9;
+  --color-surface-muted: #f2ece2;
+  --color-border: #e6ddd0;
+  --color-border-strong: #d5c9b8;
+  --color-ink: #26201b;
+  --color-ink-muted: #6b6056;
+  --color-primary: #3a5a40;
+  --color-primary-hover: #2f4934;
+  --color-primary-soft: #e8efe8;
+  --color-accent: #c2883a;
+  --color-accent-soft: #f6ecdb;
+  --color-danger: #9e4b4b;
+  --color-danger-soft: #f6e7e7;
+}
+
+:root,
+[data-notebook-theme="cream"] {
+  color-scheme: light;
+  --nb-desk-bg: #faf7f2;
+  --nb-desk-dot: rgba(166, 149, 126, 0.14);
+  --nb-sheet-bg: #fffdf8;
+  --nb-sheet-border: #e6ddd0;
+  --nb-line: rgba(194, 178, 154, 0.34);
+  --nb-margin: rgba(176, 98, 92, 0.26);
+  --nb-hole-bg: #faf7f2;
+  --nb-hole-border: #dfd5c5;
+}
+
+[data-notebook-theme="peach"] {
+  --nb-desk-bg: #f6ebe6;
+  --nb-desk-dot: rgba(176, 128, 114, 0.16);
+  --nb-sheet-bg: #fffbf9;
+  --nb-sheet-border: #ead7cf;
+  --nb-line: rgba(200, 154, 140, 0.32);
+  --nb-margin: rgba(182, 102, 92, 0.32);
+  --nb-hole-bg: #f6ebe6;
+  --nb-hole-border: #e3cec4;
+}
+
+[data-notebook-theme="sage"] {
+  --nb-desk-bg: #ebf0ea;
+  --nb-desk-dot: rgba(98, 128, 102, 0.16);
+  --nb-sheet-bg: #fbfcf9;
+  --nb-sheet-border: #d5dfd3;
+  --nb-line: rgba(132, 160, 136, 0.32);
+  --nb-margin: rgba(102, 138, 108, 0.32);
+  --nb-hole-bg: #ebf0ea;
+  --nb-hole-border: #cad6c8;
+}
+
+html,
+body {
+  font-family: var(--font-sans);
+  background-color: var(--nb-desk-bg);
+  color: var(--color-ink);
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 220ms ease;
+}
+
+button,
+a,
+select,
+input,
+textarea {
+  touch-action: manipulation;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Official Google Sign-In Material button styling */
+.gsi-material-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 8px;
+  border: 1px solid #d5c9b8;
+  background-color: #fffdf9;
+  color: #26201b;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+}
+
+.gsi-material-button:hover {
+  background-color: #f2ece2;
+  border-color: #bfb19d;
+}
+
+.gsi-material-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Subtle paper reveal and confetti motion */
+@keyframes softFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-soft-in {
+  animation: softFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sheetUp {
+  from {
+    opacity: 0.6;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-up {
+  animation: sheetUp 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes confettiDrop {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 0px), var(--ty, 90px), 0) rotate(var(--rot, 240deg));
+  }
+}
+
+.animate-confetti {
+  animation: confettiDrop 780ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Warm lined notebook paper aesthetic */
+.notebook-sheet {
+  position: relative;
+  background-color: var(--nb-sheet-bg);
+  box-shadow:
+    0 1px 0 var(--nb-sheet-border),
+    0 10px 26px -18px rgba(38, 32, 27, 0.22);
+  transition: background-color 220ms ease;
+}
+
+.notebook-sheet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 26px;
+  width: 1px;
+  background-color: var(--nb-margin);
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .notebook-sheet::before {
+    left: 52px;
+  }
+}
+
+.notebook-ruled {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 35px,
+    var(--nb-line) 35px,
+    var(--nb-line) 36px
+  );
+  background-position: 0 4px;
+}
+
+.notebook-holes {
+  position: absolute;
+  top: 20px;
+  bottom: 20px;
+  left: 7px;
+  width: 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+@media (min-width: 640px) {
+  .notebook-holes {
+    top: 22px;
+    bottom: 22px;
+    left: 17px;
+    width: 16px;
+  }
+}
+
+.notebook-hole {
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  background-color: var(--nb-hole-bg);
+  border: 1px solid var(--nb-hole-border);
+  box-shadow: inset 0 1px 2px rgba(38, 32, 27, 0.12);
+}
+
+@media (min-width: 640px) {
+  .notebook-hole {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+.notebook-desk {
+  background-color: var(--nb-desk-bg);
+  background-image: radial-gradient(var(--nb-desk-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+  transition: background-color 220ms ease;
+}
+
+/* Subtle range input styling for cozy warm aesthetic */
+input[type="range"].cozy-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #e6ddd0;
+  outline: none;
+}
+
+input[type="range"].cozy-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #3a5a40;
+  border: 2px solid #fffdf9;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(38, 32, 27, 0.24);
+}
+
+input[type="range"].cozy-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #3a5a40;
+  border: 2px solid #fffdf9;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(38, 32, 27, 0.24);
+}
+
+@media (min-width: 640px) {
+  input[type="range"].cozy-range {
+    height: 4px;
+  }
+
+  input[type="range"].cozy-range::-webkit-slider-thumb {
+    width: 16px;
+    height: 16px;
+  }
+
+  input[type="range"].cozy-range::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-soft-in,
+  .animate-sheet-up,
+  .animate-confetti {
+    animation: none !important;
+  }
+}
+
+/* Soft paper elevation for pinned sticky notes */
+.sticky-note {
+  box-shadow:
+    0 1px 0 rgba(38, 32, 27, 0.05),
+    0 10px 22px -14px rgba(38, 32, 27, 0.28);
+}
+
+/* Clean notebook print / Save as PDF styling */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+
+  body,
+  html,
+  .notebook-desk {
+    background: #ffffff !important;
+    background-image: none !important;
+  }
+
+  aside,
+  header,
+  nav,
+  .print\:hidden {
+    display: none !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .notebook-sheet {
+    box-shadow: none !important;
+    border-color: #d5c9b8 !important;
+    break-inside: avoid;
+  }
+}
+
